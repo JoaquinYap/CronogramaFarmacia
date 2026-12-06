@@ -570,7 +570,7 @@
                             d = runEnd + 1;
                         } else {
                             for (let i = d; i <= runEnd; i++) {
-                                const cColor = getRed(emp.days[i].isRed);
+                                const cColor = [0, 0, 0];
                                 er3.push({ content: emp.days[i].start, styles: { halign: 'center', fontStyle: 'bold', fontSize: 5, textColor: cColor } });
                                 er4.push({ content: emp.days[i].end, styles: { halign: 'center', fontStyle: 'bold', fontSize: 5, textColor: cColor } });
                             }
@@ -585,7 +585,7 @@
                 er5.push({ content: emp.isEmpty ? '' : (emp.totalHours !== undefined && emp.totalHours !== null ? emp.totalHours : 0), styles: { halign: 'center', fontStyle: 'bold', fontSize: 6 } });
                 for (let d = 0; d < daysInMonth; d++) {
                     const day = emp.days[d];
-                    const textColor = getRed(day.isRed);
+                    const textColor = [0, 0, 0];
                     er5.push({ content: day.hours > 0 ? day.hours.toString() : '', styles: { halign: 'center', fontStyle: 'bold', fontSize: 6, textColor } });
                 }
                 
@@ -852,7 +852,7 @@
     function addDefaultEmployees() {
         addEmployee({ name: 'Yapura, Servando', hours: 162, days: createDefaultMonthDays(true) });
         addEmployee({ name: 'Benvenutto, Carlos', hours: 220, days: createDefaultMonthDays(false) });
-        addEmployee({ name: 'Gatica, Exequiel', hours: 220, days: createDefaultMonthDays(false) });
+        addEmployee({ name: 'Poggi, Jonatan', hours: 220, days: createDefaultMonthDays(false) });
     }
 
     // When month/year changes, we need to rebuild the days array for all employees to match new days length and dows
@@ -1970,7 +1970,7 @@
                             d = runEnd + 1;
                         } else {
                             for (let i = d; i <= runEnd; i++) {
-                                const cColor = getRed(emp.days[i].isRed);
+                                const cColor = [0, 0, 0];
                                 er3.push({ content: emp.days[i].start, styles: { halign: 'center', fontStyle: 'bold', fontSize: 5, textColor: cColor } });
                                 er4.push({ content: emp.days[i].end, styles: { halign: 'center', fontStyle: 'bold', fontSize: 5, textColor: cColor } });
                             }
@@ -1985,7 +1985,7 @@
                 er5.push({ content: emp.isEmpty ? '' : (emp.totalHours !== undefined && emp.totalHours !== null ? emp.totalHours : 0), styles: { halign: 'center', fontStyle: 'bold', fontSize: 6 } });
                 for (let d = 0; d < daysInMonth; d++) {
                     const day = emp.days[d];
-                    const textColor = getRed(day.isRed);
+                    const textColor = [0, 0, 0];
                     er5.push({ content: day.hours > 0 ? day.hours.toString() : '', styles: { halign: 'center', fontStyle: 'bold', fontSize: 6, textColor } });
                 }
                 
@@ -2178,10 +2178,10 @@
 
                 setCell(r1, col, day.dowAbbr, { font: fontArial(8, true, fontColor), alignment: alignCenter, border: borderAll });
                 setCell(r2, col, day.dayNum, { font: fontArial(8, true, fontColor), alignment: alignCenter, border: borderAll });
-                setCell(r5, col, day.hours > 0 ? day.hours : '', { font: fontArial(8, true, fontColor), alignment: alignCenter, border: borderAll });
+                setCell(r5, col, day.hours > 0 ? day.hours : '', { font: fontArial(8, true, '000000'), alignment: alignCenter, border: borderAll });
                 
-                setCell(r3, col, '', { font: fontArial(8, true, fontColor), alignment: alignCenter, border: borderAll });
-                setCell(r4, col, '', { font: fontArial(8, true, fontColor), alignment: alignCenter, border: borderAll });
+                setCell(r3, col, '', { font: fontArial(8, true, '000000'), alignment: alignCenter, border: borderAll });
+                setCell(r4, col, '', { font: fontArial(8, true, '000000'), alignment: alignCenter, border: borderAll });
             }
 
             if (!emp.isEmpty) applyMergingRules(ws, emp, r3, r4, daysInMonth);
@@ -2240,7 +2240,7 @@
                 d = runEnd + 1;
             } else if (day.type !== 'work') {
                 const label = day.type === 'franco' ? 'F' : day.type === 'descanso' ? 'D' : 'A';
-                const francoColor = day.type === 'franco' ? 'FF0000' : fontColor;
+                const francoColor = day.type === 'franco' ? 'FF0000' : '000000';
                 const francoFontArial = (size) => ({ name: 'Arial', size, bold: true, color: { argb: 'FF' + francoColor } });
                 ws.mergeCells(r3, col, r4, col);
                 const cell = ws.getRow(r3).getCell(col);
@@ -2275,7 +2275,7 @@
                 } else {
                     for (let i = d; i <= runEnd; i++) {
                         const c = i + 2;
-                        const cColor = emp.days[i].isRed ? 'FF0000' : '000000';
+                        const cColor = '000000';
                         const cFont = { name: 'Arial', size: 8, bold: true, color: { argb: 'FF' + cColor } };
                         
                         ws.getRow(r3).getCell(c).value = emp.days[i].start;

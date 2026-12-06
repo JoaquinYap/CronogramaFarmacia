@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cronoexcel-v50';
+const CACHE_NAME = 'cronoexcel-v51';
 const ASSETS = [
     './',
     './index.html',
